@@ -1,0 +1,94 @@
+/* ================================
+   NAVBAR
+   ================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--navbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.navbar-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ---------- Brand ---------- */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.navbar-logo {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.navbar-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[dir='rtl'] .navbar-title {
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+/* ---------- Icon button ---------- */
+.navbar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  flex-shrink: 0;
+  transition: background var(--transition), color var(--transition),
+    transform 0.05s ease;
+}
+
+.navbar-icon-btn:hover {
+  background: var(--surface-alt);
+  color: var(--primary);
+}
+
+.navbar-icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* ---------- RTL ---------- */
+[dir='rtl'] .navbar-inner {
+  flex-direction: row-reverse;
+}
+
+[dir='rtl'] .navbar-brand {
+  flex-direction: row-reverse;
+}
+
+/* Back arrow flip for RTL */
+[dir='rtl'] .navbar-icon-btn svg path:first-child {
+  transform: scaleX(-1);
+}

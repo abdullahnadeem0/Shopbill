@@ -1,0 +1,96 @@
+/* ================================
+   COLOR VARIABLES & DESIGN TOKENS
+   ================================ */
+/* global.css کے سب سے اوپر */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: url('../fonts/Jameel-NooriNastaleeqRegular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  /* ---------- Primary (Blue) ---------- */
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #dbeafe;
+  --primary-soft: #eff6ff;
+
+  /* ---------- Backgrounds ---------- */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+
+  /* ---------- Text ---------- */
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* ---------- Borders ---------- */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* ---------- Status ---------- */
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #f59e0b;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+  /* ---------- Layout ---------- */
+  --max-w: 720px;
+  --navbar-h: 60px;
+
+  /* ---------- Fonts ---------- */
+  /* English — Poppins (Google Fonts) */
+  --font-en: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Urdu — Jameel Noori Nastaleeq (Local) */
+  --font-ur: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+
+  /* Active font (default = English / Poppins) */
+  --font: var(--font-en);
+
+  /* ---------- Transition ---------- */
+  --transition: 0.2s ease;
+}
+
+/* ================================
+   DARK MODE
+   ================================ */
+[data-theme='dark'] {
+  --bg: #0b1220;
+  --surface: #111a2e;
+  --surface-alt: #1a2542;
+
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+
+  --border: #1e293b;
+  --border-strong: #334155;
+
+  --primary-light: #1e3a8a;
+  --primary-soft: #172554;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* ================================
+   RTL SUPPORT (Urdu) — switch font
+   ================================ */
+[dir='rtl'] {
+  --font: var(--font-ur);
+}
