@@ -1,5 +1,5 @@
 /* ================================
-   THERMAL PREVIEW (A5-ish, 3 cols)
+   THERMAL PREVIEW (2 columns)
    ================================ */
 
 .tp-wrapper {
@@ -13,7 +13,7 @@
 /* ---------- PAPER ---------- */
 .tp-paper {
   width: 100%;
-  max-width: 800px;          /* bigger than before */
+  max-width: 800px;
   min-height: 560px;
   background: #ffffff;
   color: #000000;
@@ -152,7 +152,7 @@
 }
 
 /* ================================
-   ITEMS — 3 COLUMNS
+   ITEMS — 2 COLUMNS
    ================================ */
 .tp-items {
   margin-top: 6px;
@@ -160,7 +160,7 @@
 
 .tp-col-headers {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;   /* ← 2 کالم */
   gap: 10px;
   border-bottom: 1.5px solid #000;
   padding-bottom: 5px;
@@ -202,7 +202,7 @@
 
 .tp-cols {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;   /* ← 2 کالم */
   gap: 10px;
 }
 
@@ -395,15 +395,5 @@
   .tp-paper {
     padding: 16px;
     min-height: auto;
-  }
-
-  .tp-cols,
-  .tp-col-headers {
-    grid-template-columns: 1fr 1fr; /* mobile: 2 cols */
-  }
-
-  .tp-cols > .tp-col:nth-child(3),
-  .tp-col-headers > .tp-col-header:nth-child(3) {
-    display: none; /* hide 3rd col on mobile preview */
   }
 }

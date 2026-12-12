@@ -2,10 +2,6 @@ import { useRef } from 'react';
 import { unitLabel } from '../utils/units';
 import './ThermalPreview.css';
 
-/**
- * ThermalPreview — A5/A4 sized preview with 3-column item grid.
- * Can export as PDF or PNG.
- */
 export default function ThermalPreview({
   items = [],
   shop = {},
@@ -26,12 +22,11 @@ export default function ThermalPreview({
     year: 'numeric',
   });
 
-  /* Split items into 3 columns */
+  /* Split items into 2 columns */
   const total = items.length;
-  const perCol = Math.ceil(total / 3);
+  const perCol = Math.ceil(total / 2);
   const col1 = items.slice(0, perCol);
-  const col2 = items.slice(perCol, perCol * 2);
-  const col3 = items.slice(perCol * 2);
+  const col2 = items.slice(perCol);
 
   const renderCol = (colItems, startIndex) => (
     <ul className="tp-col">
@@ -43,15 +38,12 @@ export default function ThermalPreview({
           language={language}
         />
       ))}
-      {colItems.length === 0 && (
-        <li className="tp-empty">—</li>
-      )}
+      {colItems.length === 0 && <li className="tp-empty">—</li>}
     </ul>
   );
 
   return (
     <div className="tp-wrapper">
-      {/* ============ PREVIEW PAPER (A5-ish, big) ============ */}
       <div
         ref={previewRef}
         className="tp-paper"
@@ -88,17 +80,15 @@ export default function ThermalPreview({
 
         {title && (
           <div className="tp-title-row">
-            <span className="tp-title-label">
-              {isUr ? 'لسٹ' : 'LIST'}
-            </span>
+            <span className="tp-title-label">{isUr ? 'لسٹ' : 'LIST'}</span>
             <span className="tp-title-value">{title}</span>
           </div>
         )}
 
-        {/* ---------- ITEMS (3 columns) ---------- */}
+        {/* ---------- ITEMS (2 columns) ---------- */}
         <div className="tp-items">
           <div className="tp-col-headers">
-            {[1, 2, 3].map((n) => (
+            {[1, 2].map((n) => (
               <div key={n} className="tp-col-header">
                 <span className="tp-col-hash">#</span>
                 <span className="tp-col-name">{isUr ? 'نام' : 'Item'}</span>
@@ -112,7 +102,6 @@ export default function ThermalPreview({
           <div className="tp-cols">
             {renderCol(col1, 0)}
             {renderCol(col2, perCol)}
-            {renderCol(col3, perCol * 2)}
           </div>
         </div>
 
@@ -124,14 +113,12 @@ export default function ThermalPreview({
             <span>{isUr ? 'کل اشیاء' : 'Total Items'}</span>
             <span className="tp-footer-value">{items.length}</span>
           </div>
-          <div className="tp-thanks">
-            {isUr ? 'شکریہ!' : 'Thank you!'}
-          </div>
+          <div className="tp-thanks">{isUr ? 'شکریہ!' : 'Thank you!'}</div>
           <div className="tp-brand">Smart Shopping List</div>
         </footer>
       </div>
 
-      {/* ============ ACTIONS ============ */}
+      {/* ---------- ACTIONS ---------- */}
       {showActions && (
         <div className="tp-actions">
           {onSave && (
